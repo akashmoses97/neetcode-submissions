@@ -1,18 +1,22 @@
 class Solution {
     public int[] twoSum(int[] nums, int target) {
+        Map<Integer, Integer> valToIndexMap = new HashMap<>();
 
-        Map<Integer, Integer> numsMap = new HashMap();
-
-        for(int i=0; i < nums.length; i++){
-            int complement = target - nums[i];
-
-            if(numsMap.containsKey(complement)){
-               return numsMap.get(complement)<i ? new int[]{numsMap.get(complement), i} : new int[]{i, numsMap.get(complement)};
-            }
-
-            numsMap.put(nums[i], i);
+        for(int i=0; i<nums.length; i++){
+            valToIndexMap.put(nums[i], i);
         }
 
-        return new int[]{};
+        for(int i=0; i<nums.length; i++){
+            int complement = target-nums[i];
+
+            if(valToIndexMap.containsKey(complement)) {
+                int idx = valToIndexMap.get(complement);
+                if(i != idx){
+                    return new int[]{Math.min(i, idx),Math.max(i, idx)};
+                }             
+            }
+        }
+
+        return new int[]{-1, -1};
     }
 }
